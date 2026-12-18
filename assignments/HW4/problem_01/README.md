@@ -13,7 +13,7 @@ $$
 $$
 
 $$
-\mathbf{p}_i(t)=\mathbf{p}_{i-1}(t)+L_i\begin{bmatrix}\cos\theta_i(t)\\ \sin\theta_i(t)\end{bmatrix}
+\mathbf{p}_i(t)=\mathbf{p}_{i-1}(t)+L_i\left[\cos\theta_i(t),\,\sin\theta_i(t)\right]
 $$
 
 501개 시점에서 링크 길이를 검사하고, 시작과 종료 시점의 끝점은 삼각함수로 별도 계산해 대조한다. GIF는 다섯 시점마다 한 프레임을 저장한다. 링크 수를 바꾸려면 `lengths`, `init_angles`, `rates`의 원소 수를 맞춘다.
