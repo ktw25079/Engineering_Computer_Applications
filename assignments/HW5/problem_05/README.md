@@ -2,11 +2,21 @@
 
 ## 요구사항
 
-k=10 N/m, m=2 kg, 초기 변위 x(0)=2 m인 1자유도 spring-mass 시스템을 ode45로 풀고 t∈[0,5] s에서 변위·속도·가속도를 subplot에 각각 그린다. 원문에는 초기 속도가 명시되지 않았다.
+질량 2 kg, 스프링 상수 10 N/m인 1자유도 진동계의 변위·속도·가속도를 5초 동안 구한다. 초기 변위는 2 m이고, 주어지지 않은 초기 속도는 0 m/s로 가정한다.
 
 ## 해결 방법
 
-초기 속도는 **v(0)=0 m/s(정지 상태에서 놓음)** 으로 가정한다. 상태 z=[x;v]로 정의하면 z′=[v;−kx/m]이다. 가속도는 수치 재미분 대신 −kx/m로 계산한다. ω=sqrt(k/m)의 해석해 x=x0cosωt+(v0/ω)sinωt와 에너지 보존을 확인한다.
+운동 방정식을 1차 연립 미분방정식으로 바꾸어 `ode45`로 푼다. 가속도는 스프링 힘을 질량으로 나누어 계산한다.
+
+$$
+\dot{x}=v \qquad \dot{v}=-\frac{k}{m}x \qquad \omega=\sqrt{\frac{k}{m}}
+$$
+
+아래 해석해로 변위를 검증하고 운동에너지와 탄성에너지의 합이 일정한지 확인한다.
+
+$$
+x(t)=x_0\cos(\omega t)+\frac{v_0}{\omega}\sin(\omega t)
+$$
 
 ## 결과
 
@@ -14,7 +24,9 @@ k=10 N/m, m=2 kg, 초기 변위 x(0)=2 m인 1자유도 spring-mass 시스템을 
 
 [실행 코드](main.m) · [계산 결과](results.txt) · [과제 목록](../README.md)
 
-![MATLAB 실행 그래프](figure_01.png)
+<a href="figure_01.png"><picture><source media="(prefers-color-scheme: dark)" srcset="../../../figures/spring-dark.png"><img src="../../../figures/spring.png" width="100%" alt="질량–스프링 자유진동"></picture></a>
+
+[과제 원본 그래프](figure_01.png) · [그림 생성 코드](../../../plot_examples.m)
 
 ## 실행 방법
 
