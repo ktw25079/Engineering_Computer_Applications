@@ -24,7 +24,7 @@ h=0.1에서 최대 절대오차는 **0.24**, 내부 점에서는 **0.12**였다.
 
 [실행 코드](main.m) · [계산 결과](results.txt) · [과제 목록](../README.md)
 
-<a href="figure_01.png"><picture><source media="(prefers-color-scheme: dark)" srcset="../../../figures/difference-dark.png"><img src="../../../figures/difference.png" width="100%" alt="간격에 따른 수치미분 오차"></picture></a>
+<a href="../../../figures/difference.png"><picture><source media="(prefers-color-scheme: dark)" srcset="../../../figures/difference-dark.png"><img src="../../../figures/difference.png" width="100%" alt="간격에 따른 수치미분 오차"></picture></a>
 
 [과제 원본 그래프](figure_01.png) · [그림 생성 코드](../../../plot_examples.m)
 

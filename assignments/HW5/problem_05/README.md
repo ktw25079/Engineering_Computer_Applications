@@ -24,7 +24,7 @@ $$
 
 [실행 코드](main.m) · [계산 결과](results.txt) · [과제 목록](../README.md)
 
-<a href="figure_01.png"><picture><source media="(prefers-color-scheme: dark)" srcset="../../../figures/spring-dark.png"><img src="../../../figures/spring.png" width="100%" alt="질량–스프링 자유진동"></picture></a>
+<a href="../../../figures/spring.png"><picture><source media="(prefers-color-scheme: dark)" srcset="../../../figures/spring-dark.png"><img src="../../../figures/spring.png" width="100%" alt="질량–스프링 자유진동"></picture></a>
 
 [과제 원본 그래프](figure_01.png) · [그림 생성 코드](../../../plot_examples.m)
 
