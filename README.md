@@ -1,22 +1,45 @@
-# MATLAB 공학 계산 · 로봇팔 궤적과 수치해석 검증
+# MATLAB 로봇팔 운동학과 수치해석
 
-공학컴퓨터 활용입문의 계산 문제 37개를 MATLAB으로 재구현했습니다. [전체 과제 목록](assignments/README.md) · [검증 기록](docs/validation.md)
+공학 계산 문제 37개를 MATLAB으로 풀고, 계산값을 해석해나 기하 조건과 대조했습니다. 로봇팔은 매 시점의 링크 길이를 확인하고, 수치미분은 격자 간격에 따라 오차가 얼마나 달라지는지 비교했습니다.
 
-## 대표 문제와 결과
+[전체 과제 목록](assignments/README.md) · [검증 기록](docs/validation.md) · [그래프 생성 코드](plot_examples.m)
 
-- **로봇팔 운동학** — 한 링크의 끝점을 다음 관절의 시작점으로 삼아 3링크 로봇팔의 궤적을 계산했습니다. 5초 동안 501번 자세를 계산하면서 링크 길이를 확인했고, 처음과 마지막 끝점 좌표는 삼각함수로 따로 계산해 대조했습니다. [운동학 코드](assignments/HW4/problem_01/main.m)
-- **수치미분** — 다항식의 기울기를 차분으로 구해 정확한 도함수와 비교했습니다. 격자 간격을 0.1에서 0.05로 줄였을 때 최대 절대오차는 **0.24에서 0.06**으로 줄었습니다. [오차 계산 결과](assignments/HW5/problem_02/results.txt)
+## 대표 문제와 계산 결과
 
-| [3링크 로봇팔의 끝점 궤적](assignments/HW4/problem_01/README.md) | [하중 조합에 따른 외팔보 처짐](assignments/HW3/problem_03/README.md) |
-| --- | --- |
-| ![세 링크가 회전하면서 끝점의 이동 경로를 그리는 애니메이션](assignments/HW4/problem_01/Result.gif) | ![세 가지 하중 조합에서 고정단부터 자유단까지의 처짐 곡선](assignments/HW3/problem_03/figure_01.png) |
-| 세 링크의 길이는 몸체 쪽부터 2 m, 1.5 m, 1 m입니다. 회색 선은 로봇팔 끝점이 지나온 경로입니다. | 길이 5 m인 보에 집중하중과 분포하중을 가했을 때 자유단 처짐은 **0.353 m**였습니다. 같은 조건에 모멘트를 더하면 **0.496 m**로 늘었습니다. |
+<table>
+<tr>
+<th width="50%"><a href="assignments/HW4/problem_01/README.md">3링크 로봇팔의 끝점 궤적</a></th>
+<th width="50%"><a href="assignments/HW3/problem_03/README.md">하중 조합별 외팔보 처짐</a></th>
+</tr>
+<tr>
+<td width="50%"><a href="assignments/HW4/problem_01/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/arm-dark.gif"><img src="figures/arm.gif" width="100%" alt="3링크 로봇팔의 끝점 궤적"></picture></a></td>
+<td width="50%"><a href="assignments/HW3/problem_03/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/beam-dark.png"><img src="figures/beam.png" width="100%" alt="하중 조합별 외팔보 처짐"></picture></a></td>
+</tr>
+<tr>
+<td valign="top">길이 2 m, 1.5 m, 1 m의 링크를 연결해 5초 동안 501개 자세를 계산했습니다. 청록색 선은 끝점이 지나온 경로입니다.</td>
+<td valign="top">5 m 보의 자유단 처짐은 집중하중과 등분포하중을 가했을 때 <b>0.353 m</b>, 모멘트까지 더했을 때 <b>0.496 m</b>였습니다.</td>
+</tr>
+<tr>
+<th width="50%"><a href="assignments/HW5/problem_02/README.md">간격에 따른 수치미분 오차</a></th>
+<th width="50%"><a href="assignments/HW5/problem_05/README.md">질량–스프링 자유진동</a></th>
+</tr>
+<tr>
+<td width="50%"><a href="assignments/HW5/problem_02/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/difference-dark.png"><img src="figures/difference.png" width="100%" alt="간격에 따른 수치미분 오차"></picture></a></td>
+<td width="50%"><a href="assignments/HW5/problem_05/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="figures/spring-dark.png"><img src="figures/spring.png" width="100%" alt="질량–스프링 자유진동"></picture></a></td>
+</tr>
+<tr>
+<td valign="top">격자 간격을 0.10에서 0.05로 줄이자 최대 절대오차가 <b>0.24에서 0.06</b>으로 줄었습니다. 양 끝의 오차는 내부 점의 두 배였습니다.</td>
+<td valign="top">2 kg 질량을 2 m 당겼다가 정지 상태에서 놓았습니다. 5초 동안 <code>ode45</code>로 구한 변위와 해석해의 최대 차이는 <b>1.05 × 10⁻⁹ m</b>였습니다.</td>
+</tr>
+</table>
 
-| [다항식의 수치미분과 해석해](assignments/HW5/problem_02/README.md) | [질량–스프링 계의 자유진동](assignments/HW5/problem_05/README.md) |
-| --- | --- |
-| ![다항식의 수치 도함수와 해석 도함수를 겹쳐 그린 비교 그래프](assignments/HW5/problem_02/figure_01.png) | ![자유진동하는 질량의 변위와 속도, 가속도의 시간 이력](assignments/HW5/problem_05/figure_01.png) |
-| 파란 실선은 격자 간격 0.1에서 구한 수치 도함수이고, 빨간 점선은 정확한 도함수입니다. 이 축척에서는 두 곡선이 거의 겹칩니다. | 질량 2 kg을 평형점에서 2 m 옮긴 뒤 정지 상태에서 놓는 조건을 모델링했습니다. 5초 동안 `ode45`로 구한 변위와 해석해의 최대 차이는 **1.05 × 10⁻⁹ m**였습니다. |
+## 실행 방법
 
-## 실행
+MATLAB에서 저장소 루트를 현재 폴더로 열고 원하는 명령을 실행합니다.
 
-MATLAB에서 저장소 루트를 현재 폴더로 열고 [`run_homework`](run_homework.m)를 실행하면 HW1–HW5의 계산과 검증을 재현할 수 있습니다. 개별 문제는 위 제목에서 풀이와 코드를 확인한 뒤 해당 폴더에서 `main`으로 실행합니다.
+~~~matlab
+run_homework   % HW1–HW5 계산과 검증
+plot_examples  % 대표 문제 그림과 GIF 생성
+~~~
+
+[전체 실행 코드](run_homework.m)는 과제별 계산과 검증을 수행합니다. 한 문제만 실행하려면 해당 폴더에서 `main`을 실행합니다. 위의 그림을 다시 만들려면 맑은 고딕 또는 Noto Sans CJK KR 글꼴이 필요합니다. 결과는 `figures/`에 따로 저장됩니다.
