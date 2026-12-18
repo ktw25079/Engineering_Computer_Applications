@@ -24,7 +24,7 @@ $$
 
 [실행 코드](main.m) · [계산 결과](results.txt) · [과제 목록](../README.md)
 
-<a href="figure_01.png"><picture><source media="(prefers-color-scheme: dark)" srcset="../../../figures/arm-dark.gif"><img src="../../../figures/arm.gif" width="100%" alt="3링크 로봇팔의 끝점 궤적"></picture></a>
+<a href="../../../figures/arm.gif"><picture><source media="(prefers-color-scheme: dark)" srcset="../../../figures/arm-dark.gif"><img src="../../../figures/arm.gif" width="100%" alt="3링크 로봇팔의 끝점 궤적"></picture></a>
 
 [과제 원본 그래프](figure_01.png) · [그림 생성 코드](../../../plot_examples.m)
 
