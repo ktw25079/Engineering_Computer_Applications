@@ -2,13 +2,21 @@
 
 ## 요구사항
 
-Link 클래스에 length, th_0, th, joint_pos, 종속 속성 end_pos와 생성자·각도/관절 위치 업데이트·시각화 메서드를 구현한다. Cell 배열로 링크를 저장하고 3링크 길이 [2,1.5,1] m, 초기각 [π/4,−π/6,π/3], 각속도 [2π,−0.5π,π] rad/s, t=0:0.01:5 s에서 시뮬레이션한다. 첫 관절은 [0,0]이다. 제출 요소는 Link.m, main.m, Result.gif이다.
+길이가 2 m, 1.5 m, 1 m인 링크를 연결하고, 0초부터 5초까지 0.01초 간격으로 끝점 위치를 구한다. 각 링크의 초기각은 $(\pi/4,-\pi/6,\pi/3)$ rad, 각속도는 $(2\pi,-\pi/2,\pi)$ rad/s이다.
 
 ## 해결 방법
 
-각 링크의 각도는 고정 좌표계에 대한 절대각이다. 앞 링크의 끝점을 다음 링크의 시작점으로 갱신한다. 객체 상태 변경을 유지하기 위해 handle 클래스를 사용한다. 수치 계산은 501시점 전체를 수행하며 GIF는 5시점마다 한 프레임(0.05 s, 총 101프레임)을 저장한다. 각 링크 길이 불변성과 초기·최종 끝점 위치를 검증한다.
+`Link` 핸들 클래스에서 길이와 각도, 시작점, 종속 속성 `end_pos`를 관리한다. 각도는 고정 좌표계 기준의 절대각이다. 원점에서 출발해 앞 링크의 끝점을 다음 링크의 시작점으로 사용한다.
 
-GIF 작성 함수도 위치 배열에서 링크 수를 읽고, 링크 길이 합에 맞춰 축 범위를 정합니다. 링크 수를 바꿀 때에는 `lengths`, `init_angles`, `rates`의 원소 수를 함께 맞춥니다. 원문 제출 조건은 위의 3링크이며, 1·4링크는 함수의 일반성을 확인하는 추가 시험입니다.
+$$
+\theta_i(t)=\theta_i(0)+\omega_i t
+$$
+
+$$
+\mathbf{p}_i(t)=\mathbf{p}_{i-1}(t)+L_i\begin{bmatrix}\cos\theta_i(t)\\ \sin\theta_i(t)\end{bmatrix}
+$$
+
+501개 시점에서 링크 길이를 검사하고, 시작과 종료 시점의 끝점은 삼각함수로 별도 계산해 대조한다. GIF는 다섯 시점마다 한 프레임을 저장한다. 링크 수를 바꾸려면 `lengths`, `init_angles`, `rates`의 원소 수를 맞춘다.
 
 ## 결과
 
@@ -16,7 +24,9 @@ GIF 작성 함수도 위치 배열에서 링크 수를 읽고, 링크 길이 합
 
 [실행 코드](main.m) · [계산 결과](results.txt) · [과제 목록](../README.md)
 
-![MATLAB 실행 그래프](figure_01.png)
+<a href="figure_01.png"><picture><source media="(prefers-color-scheme: dark)" srcset="../../../figures/arm-dark.gif"><img src="../../../figures/arm.gif" width="100%" alt="3링크 로봇팔의 끝점 궤적"></picture></a>
+
+[과제 원본 그래프](figure_01.png) · [그림 생성 코드](../../../plot_examples.m)
 
 [Link 클래스](Link.m) · [GIF 결과](Result.gif) · [끝점 궤적 CSV](trajectory.csv) · [GIF 작성 함수](save_animation.m)
 
