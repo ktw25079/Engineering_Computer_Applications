@@ -6,7 +6,7 @@
 
 ## 해결 방법
 
-시간과 사거리는 원문 식을 그대로 적용한다. **원문의 높이 식은 차원이 길이가 아니므로 오식이다.** 수직 속도가 0이 되는 시점 $t_{peak}=V_0\sin\theta/g$를 $y=V_0\sin\theta\,t-gt^2/2$에 대입하면 $h_{max}=V_0^2\sin^2\theta/(2g)$이다. `height_printed_expression`은 원문 식을 그대로 계산한 수치이며 m 단위를 붙이지 않는다. `height_correct_m`가 물리적으로 올바른 높이이다.
+시간과 사거리는 원문 식을 그대로 적용한다. **원문의 높이 식은 차원이 길이가 아니므로 오식이다.** 수직 속도가 0이 되는 시점 $t_{peak}=V_0\sin\theta/g$를 $y=V_0\sin(\theta)\cdot t-gt^2/2$에 대입하면 $h_{max}=V_0^2\sin^2\theta/(2g)$이다. `height_printed_expression`은 원문 식을 그대로 계산한 수치이며 m 단위를 붙이지 않는다. `height_correct_m`가 물리적으로 올바른 높이이다.
 
 ## 결과
 
